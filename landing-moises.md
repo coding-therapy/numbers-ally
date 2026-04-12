@@ -24,16 +24,26 @@
   - Expanded `.gitignore` (`.next/`, `out/`, env files, `*.tsbuildinfo`, etc.)
   - Removed `.next` from Git history index so build output is not pushed
 
-## GitHub (push)
+## GitHub — repositório `numbers-ally`
 
-1. On GitHub: **New repository**, empty, no README (avoids merge conflicts).
-2. In this folder (PowerShell), replace the URL with yours:
+GitHub CLI (`gh`) está instalado nesta máquina. **Criar o repo na tua conta exige login** (não automatizável daqui).
+
+### Opção A — um comando depois do login
+
+Num PowerShell na pasta do projeto:
 
 ```powershell
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPO.git
-git push -u origin main
+gh auth login
+cd "C:\Users\moooi\Documents\Cursor - Repository"
+gh repo create numbers-ally --public --source=. --remote=origin --description "Numerologia completa (Next.js)" --push
 ```
 
-If `origin` already exists: `git remote set-url origin https://github.com/SEU-USUARIO/SEU-REPO.git` then `git push -u origin main`.
+No `gh auth login`, escolhe **GitHub.com** → **HTTPS** → abre o browser e autoriza.
 
-HTTPS login uses a **Personal Access Token** as the password when prompted.
+### Opção B — site GitHub + git
+
+1. GitHub → **New repository** → nome `numbers-ally`, vazio (sem README).
+2. `git remote add origin https://github.com/TEU-USUARIO/numbers-ally.git`
+3. `git push -u origin main`
+
+Nota: foi removido um `origin` placeholder (`SEU-USUARIO/SEU-REPO`) para não bloquear o `gh repo create`.
