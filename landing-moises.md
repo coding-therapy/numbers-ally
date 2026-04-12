@@ -47,3 +47,5 @@ No `gh auth login`, escolhe **GitHub.com** → **HTTPS** → abre o browser e au
 3. `git push -u origin main`
 
 Nota: foi removido um `origin` placeholder (`SEU-USUARIO/SEU-REPO`) para não bloquear o `gh repo create`.
+
+**Repositório remoto:** https://github.com/coding-therapy/numbers-ally
